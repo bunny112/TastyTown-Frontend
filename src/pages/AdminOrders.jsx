@@ -7,7 +7,7 @@ const AdminOrders = () => {
   const token = localStorage.getItem("token");
 
   const fetchOrders = useCallback(async () => {
-    const res = await axios.get("http://localhost:4000/api/orders", {
+    const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/orders`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     setOrders(res.data);
@@ -19,7 +19,7 @@ const AdminOrders = () => {
 
   const updateStatus = async (id, status) => {
     await axios.put(
-      `http://localhost:4000/api/orders/${id}/status`,
+      `${process.env.REACT_APP_API_URL}/api/orders/${id}/status`,
       { status },
       { headers: { Authorization: `Bearer ${token}` } }
     );

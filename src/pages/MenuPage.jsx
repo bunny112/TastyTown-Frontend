@@ -19,7 +19,7 @@ const MenuPage = ({ searchTerm }) => {
     const fetchMenu = async () => {
       try {
         const res = await axios.get(
-          `http://localhost:4000/api/menu/${restaurantId}`
+          `${process.env.REACT_APP_API_URL}/api/menu/${restaurantId}`
         );
         setMenu(Array.isArray(res.data) ? res.data : []);
       } catch {
@@ -56,7 +56,7 @@ const MenuPage = ({ searchTerm }) => {
           {filteredMenu.map((item, index) => (
             <div className="menu-card" key={`${item._id}-${index}`}>
               <img
-                src={`http://localhost:4000${item.image}`}
+                src={`${process.env.REACT_APP_API_URL}${item.image}`}
                 alt={item.name}
                 onError={(e) =>
                   (e.currentTarget.src =
@@ -90,7 +90,7 @@ const MenuPage = ({ searchTerm }) => {
         {modalItem && (
           <>
             <img
-              src={`http://localhost:4000${modalItem.image}`}
+              src={`${process.env.REACT_APP_API_URL}${modalItem.image}`}
               alt={modalItem.name}
             />
             <h2>✅ Added to Cart!</h2>

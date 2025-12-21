@@ -13,7 +13,9 @@ const RestaurantsPage = ({ searchTerm }) => {
       setLoading(true);
       setError("");
       try {
-        const res = await axios.get("http://localhost:4000/api/restaurants");
+        const res = await axios.get(
+          `${process.env.REACT_APP_API_URL}/api/restaurants`
+        );
         // Add additional fields dynamically for demo
         const enriched = res.data.map((r) => ({
           ...r,
@@ -51,7 +53,7 @@ const RestaurantsPage = ({ searchTerm }) => {
           .map((r) => (
             <div className="restaurant-card" key={r._id}>
               <img
-                src={`http://localhost:4000${r.image}`}
+                src={`${process.env.REACT_APP_API_URL}${r.image}`}
                 alt={r.name}
                 className="restaurant-image"
                 onError={(e) => {

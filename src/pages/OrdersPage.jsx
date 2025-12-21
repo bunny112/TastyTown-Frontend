@@ -89,12 +89,17 @@ const OrdersPage = () => {
               {order.items.map((item, index) => (
                 <li key={index}>
                   <img
-                    src={`http://localhost:4000${item.menuId?.image}`}
+                    src={
+                      item.menuId?.image
+                        ? `${process.env.REACT_APP_API_URL}${item.menuId.image}`
+                        : `${process.env.REACT_APP_API_URL}/assets/kfc.jpg`
+                    }
                     alt={item.name}
                     onError={(e) =>
-                      (e.target.src = "http://localhost:4000/uploads/pizza.jpg")
+                      (e.target.src = `${process.env.REACT_APP_API_URL}/assets/kfc.jpg`)
                     }
                   />
+
                   <span>
                     {item.name} × {item.quantity}
                   </span>

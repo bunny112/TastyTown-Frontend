@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API = axios.create({ baseURL: "http://localhost:4000/api/orders" });
+const API = axios.create({ baseURL: `${process.env.REACT_APP_API_URL}/api/orders`});
 
 API.interceptors.request.use((req) => {
   const token = localStorage.getItem("token");

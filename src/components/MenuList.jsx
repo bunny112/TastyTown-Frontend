@@ -35,10 +35,10 @@ const MenuPage = () => {
           {menu.map((item) => (
             <div key={item._id} className="menu-card">
               <img
-                src={`http://localhost:4000/uploads/${item.image}`}
+                src={`${process.env.REACT_APP_API_URL}/uploads/${item.image}`}
                 alt={item.name}
                 onError={(e) =>
-                  (e.target.src = "http://localhost:4000/uploads/pizza.jpg")
+                  (e.target.src = `${process.env.REACT_APP_API_URL}/uploads/pizza.jpg`)
                 }
               />
               <h3>{item.name}</h3>

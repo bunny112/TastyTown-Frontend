@@ -59,7 +59,10 @@ const CartPage = () => {
         <div className="cart-items">
           {cart.map((item) => (
             <div className="cart-item" key={item._id}>
-              <img src={`http://localhost:4000${item.image}`} alt={item.name} />
+              <img
+                src={`${process.env.REACT_APP_API_URL}${item.image}`}
+                alt={item.name}
+              />
 
               <div className="cart-item-info">
                 <h4>{item.name}</h4>

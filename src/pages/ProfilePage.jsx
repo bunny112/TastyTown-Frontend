@@ -13,7 +13,7 @@ const ProfilePage = () => {
     if (!token) return;
 
     axios
-      .get("http://localhost:4000/api/auth/me", {
+      .get(`${process.env.REACT_APP_API_URL}/api/auth/me`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => {
@@ -31,7 +31,7 @@ const ProfilePage = () => {
   const handleSave = async () => {
     try {
       const res = await axios.put(
-        "http://localhost:4000/api/auth/me",
+        `${process.env.REACT_APP_API_URL}/api/auth/me`,
         { name: user.name, email: user.email },
         { headers: { Authorization: `Bearer ${token}` } }
       );

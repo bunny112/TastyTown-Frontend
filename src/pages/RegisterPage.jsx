@@ -36,7 +36,10 @@ const RegisterPage = () => {
         payload.role = "admin";
       }
 
-      await axios.post("http://localhost:4000/api/auth/register", payload);
+      await axios.post(
+        `${process.env.REACT_APP_API_URL}/api/auth/register`,
+        payload
+      );
 
       setMessage("✅ Registered successfully. Please login.");
       navigate("/login");
