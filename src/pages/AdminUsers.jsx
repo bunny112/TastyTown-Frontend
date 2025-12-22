@@ -34,7 +34,7 @@ const AdminUsers = () => {
 
   const handleSave = async () => {
     try {
-      const res = await axios.get(
+      const res = await axios.put(
         `${process.env.REACT_APP_API_URL}/api/auth/users/${selectedUser._id}`,
         selectedUser,
         { headers: { Authorization: `Bearer ${token}` } }

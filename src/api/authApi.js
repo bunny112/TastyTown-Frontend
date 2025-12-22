@@ -7,5 +7,5 @@ export const registerUser = async (data) => {
 };
 
 export const loginUser = async (data) => {
-  return await axios.post(`${API_URL}/login`, data); // backend లో login route create అయిన తర్వాత
+  return await axios.post(`${API_URL}/login`, data); 
 };
