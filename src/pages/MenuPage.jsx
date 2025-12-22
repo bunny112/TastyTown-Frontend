@@ -59,8 +59,7 @@ const MenuPage = ({ searchTerm }) => {
                 src={`${process.env.REACT_APP_API_URL}${item.image}`}
                 alt={item.name}
                 onError={(e) =>
-                  (e.currentTarget.src =
-                    "http://localhost:4000/assets/dosa1.jpg")
+                  (e.currentTarget.src = `${process.env.REACT_APP_API_URL}/assets/dosa1.jpg`)
                 }
                 className="menu-image"
               />
