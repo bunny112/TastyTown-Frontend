@@ -57,7 +57,8 @@ const RestaurantsPage = ({ searchTerm }) => {
                 alt={r.name}
                 className="restaurant-image"
                 onError={(e) => {
-                  e.target.src = "http://localhost:4000/uploads/burger.jpg";
+                  e.target.src =
+                    "https://tasty-town-backend-2.onrender.com/uploads/burger.jpg";
                 }}
               />
 

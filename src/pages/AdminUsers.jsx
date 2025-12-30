@@ -12,9 +12,12 @@ const AdminUsers = () => {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const res = await axios.get("http://localhost:4000/api/auth/users", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+        const res = await axios.get(
+          `${process.env.REACT_APP_API_URL}/api/auth/users`,
+          {
+            headers: { Authorization: `Bearer ${token}` },
+          }
+        );
         if (Array.isArray(res.data)) setUsers(res.data);
       } catch (err) {
         console.error(err);

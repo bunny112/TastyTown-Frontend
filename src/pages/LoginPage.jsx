@@ -12,17 +12,23 @@ function Login() {
     e.preventDefault();
 
     try {
+      // ✅ Login request does NOT need token
       const res = await axios.post(
         `${process.env.REACT_APP_API_URL}/api/auth/login`,
         { email, password },
-        { headers: { "Content-Type": "application/json" } }
+        {
+          headers: { "Content-Type": "application/json" },
+        }
       );
 
+      console.log("LOGIN RESPONSE 👉", res.data);
+
+      // ✅ Store token & user in localStorage
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data.user));
 
       setMessage("Login successful!");
-      navigate("/");
+      navigate("/restaurants"); // redirect to protected page
     } catch (err) {
       setMessage(err.response?.data?.message || "Login failed");
     }
@@ -32,9 +38,7 @@ function Login() {
     <div className="login-page">
       <div className="login-card">
         <h2 className="login-title">Welcome Back 👋</h2>
-
         {message && <p className="login-message">{message}</p>}
-
         <form className="login-form" onSubmit={submit}>
           <input
             type="email"
@@ -54,7 +58,6 @@ function Login() {
 
           <button type="submit">Login</button>
         </form>
-
         <p className="login-footer">
           Don’t have an account?
           <Link to="/register">

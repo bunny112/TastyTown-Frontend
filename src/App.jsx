@@ -23,6 +23,7 @@ import ProtectedRoute from "./components/PrivateRoute";
 
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
+  console.log("API URL:", process.env.REACT_APP_API_URL);
 
   return (
     <CartProvider>
