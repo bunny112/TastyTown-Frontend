@@ -20,12 +20,12 @@ function Login() {
           headers: { "Content-Type": "application/json" },
         }
       );
-
-      console.log("LOGIN RESPONSE 👉", res.data);
-
-      // ✅ Store token & user in localStorage
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data.user));
+
+      axios.defaults.headers.common[
+        "Authorization"
+      ] = `Bearer ${res.data.token}`;
 
       setMessage("Login successful!");
       navigate("/restaurants"); // redirect to protected page
